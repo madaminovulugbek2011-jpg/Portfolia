@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Madaminov Ulugbek | Portfolio</title>
+  <meta name="description" content="Al-Xorazmiy loyihasi - 8-sinf dasturchi portfolio">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    :root {
+      --neon-green: #00ff41;
+      --neon-pink: #ff00ff;
+      --neon-cyan: #00d4ff;
+      --neon-yellow: #ffff00;
+      --dark-bg: #0a0a0a;
+      --dark-card: #111111;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background-color: var(--dark-bg);
+      color: var(--neon-green);
+      font-family: 'VT323', monospace;
+    }
+    
+    .font-pixel {
+      font-family: 'Press Start 2P', monospace;
+    }
+    
+    .font-retro {
+      font-family: 'VT323', monospace;
+    }
+    
+    /* CRT Monitor Effect */
+    .crt-effect {
+      position: relative;
+    }
+    
+    .crt-effect::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1),
+        rgba(0, 0, 0, 0.1) 1px,
+        transparent 1px,
+        transparent 2px
+      );
+      pointer-events: none;
+      z-index: 100;
+    }
+    
+    /* Neon Glow Effects */
+    .neon-green {
+      text-shadow: 0 0 5px #00ff41, 0 0 10px #00ff41, 0 0 20px #00ff41, 0 0 40px #00ff41;
+    }
+    
+    .neon-pink {
+      text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 20px #ff00ff, 0 0 40px #ff00ff;
+    }
+    
+    .neon-cyan {
+      text-shadow: 0 0 5px #00d4ff, 0 0 10px #00d4ff, 0 0 20px #00d4ff, 0 0 40px #00d4ff;
+    }
+    
+    .neon-box {
+      box-shadow: 0 0 5px #00ff41, 0 0 10px #00ff41, inset 0 0 5px rgba(0, 255, 65, 0.1);
+    }
+    
+    .neon-box-pink {
+      box-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, inset 0 0 5px rgba(255, 0, 255, 0.1);
+    }
+    
+    /* Blinking cursor */
+    .blink {
+      animation: blink 1s step-end infinite;
+    }
+    
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    
+    /* Scanline animation */
+    .scanline::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 10px;
+      background: linear-gradient(transparent, rgba(0, 255, 65, 0.1), transparent);
+      animation: scanline 8s linear infinite;
+      pointer-events: none;
+      z-index: 99;
+    }
+    
+    @keyframes scanline {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(100vh); }
+    }
+    
+    /* Retro button hover */
+    .retro-btn {
+      transition: all 0.1s ease;
+    }
+    
+    .retro-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 #00ff41;
+    }
+    
+    .retro-btn:active {
+      transform: translate(0, 0);
+      box-shadow: none;
+    }
+    
+    /* Smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: var(--dark-bg);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: var(--neon-green);
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--neon-pink);
+    }
+  </style>
+</head>
+<body class="crt-effect scanline">
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 border-b-2 border-[#00ff41] backdrop-blur-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 group">
+          <i data-lucide="terminal" class="w-6 h-6 text-[#00ff41] group-hover:text-[#ff00ff] transition-colors"></i>
+          <span class="font-pixel text-xs text-[#00ff41] group-hover:text-[#ff00ff] transition-colors">
+            &lt;ULUGBEK/&gt;
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center gap-6">
+          <a href="#about" class="font-retro text-lg text-[#00ff41] hover:text-[#ff00ff] transition-colors relative group">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity">&gt;</span>
+            Men haqimda
+          </a>
+          <a href="#skills" class="font-retro text-lg text-[#00ff41] hover:text-[#ff00ff] transition-colors relative group">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity">&gt;</span>
+            Ko'nikmalar
+          </a>
+          <a href="#projects" class="font-retro text-lg text-[#00ff41] hover:text-[#ff00ff] transition-colors relative group">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity">&gt;</span>
+            Loyihalar
+          </a>
+          <a href="#contact" class="font-retro text-lg text-[#00ff41] hover:text-[#ff00ff] transition-colors relative group">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity">&gt;</span>
+            Aloqa
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMenu()" class="md:hidden text-[#00ff41] hover:text-[#ff00ff] transition-colors">
+          <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation -->
+      <div id="mobile-menu" class="md:hidden mt-4 pb-4 border-t border-[#00ff41]/30 pt-4 hidden">
+        <div class="flex flex-col gap-4">
+          <a href="#about" onclick="toggleMenu()" class="font-retro text-lg text-[#00ff41] hover:text-[#ff00ff] transition-colors">&gt; Men haqimda</a>
+          <a href="#skills" onclick="toggleMenu()" class="font-retro text-lg text-[#00ff41] hover:text-[#ff00ff] transition-colors">&gt; Ko'nikmalar</a>
+          <a href="#projects" onclick="toggleMenu()" class="font-retro text-lg text-[#00ff41] hover:text-[#ff00ff] transition-colors">&gt; Loyihalar</a>
+          <a href="#contact" onclick="toggleMenu()" class="font-retro text-lg text-[#00ff41] hover:text-[#ff00ff] transition-colors">&gt; Aloqa</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="min-h-screen flex flex-col items-center justify-center px-4 pt-16 relative">
+    <!-- Terminal Window -->
+    <div class="w-full max-w-3xl neon-box border-2 border-[#00ff41] bg-[#0a0a0a]">
+      <!-- Terminal Header -->
+      <div class="flex items-center gap-2 px-4 py-2 border-b-2 border-[#00ff41] bg-[#111111]">
+        <div class="w-3 h-3 rounded-full bg-[#ff0040]"></div>
+        <div class="w-3 h-3 rounded-full bg-[#ffff00]"></div>
+        <div class="w-3 h-3 rounded-full bg-[#00ff41]"></div>
+        <span class="ml-4 font-retro text-sm text-[#00ff41]/70">portfolio.exe</span>
+      </div>
+      
+      <!-- Terminal Content -->
+      <div class="p-6 md:p-8">
+        <div class="font-retro text-sm text-[#00ff41]/70 mb-4">
+          &gt; System.initialize()...
+        </div>
+        <div class="font-retro text-sm text-[#00ff41]/70 mb-4">
+          &gt; Loading profile...
+        </div>
+        <div class="font-retro text-sm text-[#00ff41]/70 mb-8">
+          &gt; Welcome to my portfolio!
+        </div>
+        
+        <h1 class="font-pixel text-2xl md:text-4xl text-[#00ff41] neon-green mb-4">
+          <span id="typed-name"></span><span class="blink">_</span>
+        </h1>
+        
+        <div class="font-retro text-xl md:text-2xl text-[#ff00ff] neon-pink mb-6">
+          8-sinf o'quvchisi | Al-Xorazmiy loyihasi
+        </div>
+        
+        <div class="font-retro text-lg text-[#00d4ff] mb-8">
+          &gt; Kelajak dasturchi | Web Developer
+        </div>
+        
+        <div class="flex flex-wrap gap-4">
+          <a href="#contact" class="retro-btn font-pixel text-xs px-6 py-3 bg-[#00ff41] text-[#0a0a0a] border-2 border-[#00ff41] hover:bg-transparent hover:text-[#00ff41]">
+            ALOQA
+          </a>
+          <a href="#projects" class="retro-btn font-pixel text-xs px-6 py-3 bg-transparent text-[#ff00ff] border-2 border-[#ff00ff] hover:bg-[#ff00ff] hover:text-[#0a0a0a]">
+            LOYIHALAR
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Scroll Indicator -->
+    <a href="#about" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-[#00ff41] animate-bounce">
+      <i data-lucide="chevron-down" class="w-8 h-8"></i>
+    </a>
+    
+    <!-- Decorative Elements -->
+    <div class="absolute top-20 left-4 font-retro text-[#00ff41]/20 text-xs hidden lg:block">
+      01001000<br>
+      01000101<br>
+      01001100<br>
+      01001100<br>
+      01001111
+    </div>
+    <div class="absolute top-20 right-4 font-retro text-[#ff00ff]/20 text-xs hidden lg:block">
+      &lt;html&gt;<br>
+      &nbsp;&nbsp;&lt;head&gt;<br>
+      &nbsp;&nbsp;&lt;/head&gt;<br>
+      &nbsp;&nbsp;&lt;body&gt;<br>
+      &nbsp;&nbsp;&lt;/body&gt;<br>
+      &lt;/html&gt;
+    </div>
+  </section>
+
+  <!-- ========== ABOUT SECTION ========== -->
+  <section id="about" class="py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Title -->
+      <div class="text-center mb-16">
+        <h2 class="font-pixel text-xl md:text-2xl text-[#00ff41] neon-green inline-block">
+          // MEN HAQIMDA
+        </h2>
+        <div class="w-32 h-1 bg-[#ff00ff] mx-auto mt-4"></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <!-- Avatar/Image Box -->
+        <div class="flex justify-center">
+          <div class="relative">
+            <div class="w-64 h-64 md:w-80 md:h-80 border-4 border-[#00ff41] neon-box bg-[#111111] flex items-center justify-center">
+              <div class="text-center">
+                <i data-lucide="user" class="w-24 h-24 md:w-32 md:h-32 text-[#00ff41] mx-auto mb-4"></i>
+                <div class="font-pixel text-xs text-[#00ff41]">PLAYER_ONE</div>
+              </div>
+            </div>
+            <!-- Decorative corners -->
+            <div class="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-[#ff00ff]"></div>
+            <div class="absolute -top-2 -right-2 w-4 h-4 border-t-2 border-r-2 border-[#ff00ff]"></div>
+            <div class="absolute -bottom-2 -left-2 w-4 h-4 border-b-2 border-l-2 border-[#ff00ff]"></div>
+            <div class="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-[#ff00ff]"></div>
+          </div>
+        </div>
+
+        <!-- Info Box -->
+        <div class="border-2 border-[#00ff41] bg-[#111111] p-6 md:p-8 neon-box">
+          <div class="font-retro text-sm text-[#00ff41]/70 mb-4">
+            &gt; cat about.txt
+          </div>
+          
+          <p class="font-retro text-lg md:text-xl text-[#00ff41] leading-relaxed mb-6">
+            Salom! Men <span class="text-[#ff00ff] neon-pink">Madaminov Ulugbek</span>man. 
+            Hozirda 8-sinfda o'qib, <span class="text-[#00d4ff] neon-cyan">Al-Xorazmiy</span> loyihasida 
+            dasturlash bo'yicha bilim olmoqdaman.
+          </p>
+          
+          <p class="font-retro text-lg md:text-xl text-[#00ff41] leading-relaxed mb-8">
+            Web dasturlash, backend va ma'lumotlar bazalari bilan ishlay olaman. 
+            Har kuni yangi narsalarni o'rganib, kelajakda kuchli dasturchi bo'lishni maqsad qilganman!
+          </p>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-3 gap-4">
+            <div class="text-center p-3 border border-[#00ff41]/30 bg-[#0a0a0a]">
+              <i data-lucide="book-open" class="w-6 h-6 text-[#ff00ff] mx-auto mb-2"></i>
+              <div class="font-pixel text-xs text-[#00ff41]">8-sinf</div>
+              <div class="font-retro text-sm text-[#00ff41]/50">Sinf</div>
+            </div>
+            <div class="text-center p-3 border border-[#00ff41]/30 bg-[#0a0a0a]">
+              <i data-lucide="code-2" class="w-6 h-6 text-[#ff00ff] mx-auto mb-2"></i>
+              <div class="font-pixel text-xs text-[#00ff41]">9+</div>
+              <div class="font-retro text-sm text-[#00ff41]/50">Texnologiyalar</div>
+            </div>
+            <div class="text-center p-3 border border-[#00ff41]/30 bg-[#0a0a0a]">
+              <i data-lucide="rocket" class="w-6 h-6 text-[#ff00ff] mx-auto mb-2"></i>
+              <div class="font-pixel text-xs text-[#00ff41]">Al-Xorazmiy</div>
+              <div class="font-retro text-sm text-[#00ff41]/50">Loyiha</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SKILLS SECTION ========== -->
+  <section id="skills" class="py-20 px-4 bg-[#111111]/50">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Title -->
+      <div class="text-center mb-16">
+        <h2 class="font-pixel text-xl md:text-2xl text-[#00ff41] neon-green inline-block">
+          // KO'NIKMALAR
+        </h2>
+        <div class="w-32 h-1 bg-[#ff00ff] mx-auto mt-4"></div>
+      </div>
+
+      <!-- Skills Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- HTML -->
+        <div class="border-2 border-[#00ff41] bg-[#0a0a0a] p-6 hover:border-[#ff00ff] transition-colors group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">&#128679;</span>
+              <span class="font-pixel text-xs text-[#00ff41] group-hover:text-[#ff00ff] transition-colors">HTML</span>
+            </div>
+            <span class="font-retro text-lg text-[#ff6600]">90%</span>
+          </div>
+          <div class="w-full h-4 bg-[#111111] border border-[#00ff41]/30 mb-3 overflow-hidden">
+            <div class="h-full bg-[#ff6600]" style="width: 90%; box-shadow: 0 0 10px #ff6600"></div>
+          </div>
+          <p class="font-retro text-sm text-[#00ff41]/50">Web sahifalar strukturasi</p>
+        </div>
+
+        <!-- CSS -->
+        <div class="border-2 border-[#00ff41] bg-[#0a0a0a] p-6 hover:border-[#ff00ff] transition-colors group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">&#127912;</span>
+              <span class="font-pixel text-xs text-[#00ff41] group-hover:text-[#ff00ff] transition-colors">CSS</span>
+            </div>
+            <span class="font-retro text-lg text-[#00d4ff]">85%</span>
+          </div>
+          <div class="w-full h-4 bg-[#111111] border border-[#00ff41]/30 mb-3 overflow-hidden">
+            <div class="h-full bg-[#00d4ff]" style="width: 85%; box-shadow: 0 0 10px #00d4ff"></div>
+          </div>
+          <p class="font-retro text-sm text-[#00ff41]/50">Dizayn va stillar</p>
+        </div>
+
+        <!-- JavaScript -->
+        <div class="border-2 border-[#00ff41] bg-[#0a0a0a] p-6 hover:border-[#ff00ff] transition-colors group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">&#9889;</span>
+              <span class="font-pixel text-xs text-[#00ff41] group-hover:text-[#ff00ff] transition-colors">JavaScript</span>
+            </div>
+            <span class="font-retro text-lg text-[#ffff00]">75%</span>
+          </div>
+          <div class="w-full h-4 bg-[#111111] border border-[#00ff41]/30 mb-3 overflow-hidden">
+            <div class="h-full bg-[#ffff00]" style="width: 75%; box-shadow: 0 0 10px #ffff00"></div>
+          </div>
+          <p class="font-retro text-sm text-[#00ff41]/50">Dinamik funksiyalar</p>
+        </div>
+
+        <!-- Tailwind CSS -->
+        <div class="border-2 border-[#00ff41] bg-[#0a0a0a] p-6 hover:border-[#ff00ff] transition-colors group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">&#128168;</span>
+              <span class="font-pixel text-xs text-[#00ff41] group-hover:text-[#ff00ff] transition-colors">Tailwind</span>
+            </div>
+            <span class="font-retro text-lg text-[#00d4ff]">80%</span>
+          </div>
+          <div class="w-full h-4 bg-[#111111] border border-[#00ff41]/30 mb-3 overflow-hidden">
+            <div class="h-full bg-[#00d4ff]" style="width: 80%; box-shadow: 0 0 10px #00d4ff"></div>
+          </div>
+          <p class="font-retro text-sm text-[#00ff41]/50">Tezkor styling</p>
+        </div>
+
+        <!-- React -->
+        <div class="border-2 border-[#00ff41] bg-[#0a0a0a] p-6 hover:border-[#ff00ff] transition-colors group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">&#9883;</span>
+              <span class="font-pixel text-xs text-[#00ff41] group-hover:text-[#ff00ff] transition-colors">React</span>
+            </div>
+            <span class="font-retro text-lg text-[#00d4ff]">70%</span>
+          </div>
+          <div class="w-full h-4 bg-[#111111] border border-[#00ff41]/30 mb-3 overflow-hidden">
+            <div class="h-full bg-[#00d4ff]" style="width: 70%; box-shadow: 0 0 10px #00d4ff"></div>
+          </div>
+          <p class="font-retro text-sm text-[#00ff41]/50">Komponent asosli UI</p>
+        </div>
+
+        <!-- Python -->
+        <div class="border-2 border-[#00ff41] bg-[#0a0a0a] p-6 hover:border-[#ff00ff] transition-colors group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">&#128013;</span>
+              <span class="font-pixel text-xs text-[#00ff41] group-hover:text-[#ff00ff] transition-colors">Python</span>
+            </div>
+            <span class="font-retro text-lg text-[#ffff00]">65%</span>
+          </div>
+          <div class="w-full h-4 bg-[#111111] border border-[#00ff41]/30 mb-3 overflow-hidden">
+            <div class="h-full bg-[#ffff00]" style="width: 65%; box-shadow: 0 0 10px #ffff00"></div>
+          </div>
+          <p class="font-retro text-sm text-[#00ff41]/50">Backend dasturlash</p>
+        </div>
+
+        <!-- SQL -->
+        <div class="border-2 border-[#00ff41] bg-[#0a0a0a] p-6 hover:border-[#ff00ff] transition-colors group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">&#128451;</span>
+              <span class="font-pixel text-xs text-[#00ff41] group-hover:text-[#ff00ff] transition-colors">SQL</span>
+            </div>
+            <span class="font-retro text-lg text-[#ff00ff]">60%</span>
+          </div>
+          <div class="w-full h-4 bg-[#111111] border border-[#00ff41]/30 mb-3 overflow-hidden">
+            <div class="h-full bg-[#ff00ff]" style="width: 60%; box-shadow: 0 0 10px #ff00ff"></div>
+          </div>
+          <p class="font-retro text-sm text-[#00ff41]/50">Ma'lumotlar bazasi</p>
+        </div>
+
+        <!-- Git -->
+        <div class="border-2 border-[#00ff41] bg-[#0a0a0a] p-6 hover:border-[#ff00ff] transition-colors group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">&#128230;</span>
+              <span class="font-pixel text-xs text-[#00ff41] group-hover:text-[#ff00ff] transition-colors">Git</span>
+            </div>
+            <span class="font-retro text-lg text-[#ff6600]">75%</span>
+          </div>
+          <div class="w-full h-4 bg-[#111111] border border-[#00ff41]/30 mb-3 overflow-hidden">
+            <div class="h-full bg-[#ff6600]" style="width: 75%; box-shadow: 0 0 10px #ff6600"></div>
+          </div>
+          <p class="font-retro text-sm text-[#00ff41]/50">Versiya nazorati</p>
+        </div>
+
+        <!-- GitHub -->
+        <div class="border-2 border-[#00ff41] bg-[#0a0a0a] p-6 hover:border-[#ff00ff] transition-colors group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">&#128025;</span>
+              <span class="font-pixel text-xs text-[#00ff41] group-hover:text-[#ff00ff] transition-colors">GitHub</span>
+            </div>
+            <span class="font-retro text-lg text-[#00ff41]">80%</span>
+          </div>
+          <div class="w-full h-4 bg-[#111111] border border-[#00ff41]/30 mb-3 overflow-hidden">
+            <div class="h-full bg-[#00ff41]" style="width: 80%; box-shadow: 0 0 10px #00ff41"></div>
+          </div>
+          <p class="font-retro text-sm text-[#00ff41]/50">Kod platformasi</p>
+        </div>
+      </div>
+
+      <!-- Additional Info -->
+      <div class="mt-12 text-center">
+        <div class="inline-block border-2 border-[#ff00ff] bg-[#0a0a0a] px-6 py-4 neon-box-pink">
+          <p class="font-retro text-lg text-[#ff00ff]">
+            &gt; O'rganishni davom ettirmoqdaman... <span class="blink">_</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROJECTS SECTION ========== -->
+  <section id="projects" class="py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Title -->
+      <div class="text-center mb-16">
+        <h2 class="font-pixel text-xl md:text-2xl text-[#00ff41] neon-green inline-block">
+          // LOYIHALAR
+        </h2>
+        <div class="w-32 h-1 bg-[#ff00ff] mx-auto mt-4"></div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Project 1 -->
+        <div class="border-2 border-[#00ff41] bg-[#111111] p-6 group hover:scale-[1.02] transition-transform relative">
+          <div class="flex items-start justify-between mb-4">
+            <i data-lucide="folder" class="w-10 h-10 text-[#00ff41]"></i>
+            <div class="flex gap-3">
+              <a href="#" class="text-[#00ff41] hover:text-[#ff00ff] transition-colors">
+                <i data-lucide="github" class="w-5 h-5"></i>
+              </a>
+              <a href="#" class="text-[#00ff41] hover:text-[#ff00ff] transition-colors">
+                <i data-lucide="external-link" class="w-5 h-5"></i>
+              </a>
+            </div>
+          </div>
+          <h3 class="font-pixel text-sm mb-3 text-[#00ff41] group-hover:neon-green transition-all">Portfolio Website</h3>
+          <p class="font-retro text-lg text-[#00ff41]/70 mb-6 leading-relaxed">Shaxsiy portfolio veb-sayti - retro dizaynda yaratilgan</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-retro text-sm px-3 py-1 border text-[#00ff41] border-[#00ff41]/30 bg-[#0a0a0a]">HTML</span>
+            <span class="font-retro text-sm px-3 py-1 border text-[#00ff41] border-[#00ff41]/30 bg-[#0a0a0a]">CSS</span>
+            <span class="font-retro text-sm px-3 py-1 border text-[#00ff41] border-[#00ff41]/30 bg-[#0a0a0a]">Tailwind</span>
+          </div>
+          <div class="absolute top-2 right-2 font-pixel text-xs opacity-20 text-[#00ff41]">[01]</div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="border-2 border-[#ffff00] bg-[#111111] p-6 group hover:scale-[1.02] transition-transform relative">
+          <div class="flex items-start justify-between mb-4">
+            <i data-lucide="folder" class="w-10 h-10 text-[#ffff00]"></i>
+            <div class="flex gap-3">
+              <a href="#" class="text-[#00ff41] hover:text-[#ff00ff] transition-colors">
+                <i data-lucide="github" class="w-5 h-5"></i>
+              </a>
+              <a href="#" class="text-[#00ff41] hover:text-[#ff00ff] transition-colors">
+                <i data-lucide="external-link" class="w-5 h-5"></i>
+              </a>
+            </div>
+          </div>
+          <h3 class="font-pixel text-sm mb-3 text-[#ffff00] group-hover:neon-green transition-all">Calculator App</h3>
+          <p class="font-retro text-lg text-[#00ff41]/70 mb-6 leading-relaxed">JavaScript yordamida yaratilgan kalkulyator ilovasi</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-retro text-sm px-3 py-1 border text-[#00ff41] border-[#00ff41]/30 bg-[#0a0a0a]">HTML</span>
+            <span class="font-retro text-sm px-3 py-1 border text-[#00ff41] border-[#00ff41]/30 bg-[#0a0a0a]">CSS</span>
+            <span class="font-retro text-sm px-3 py-1 border text-[#00ff41] border-[#00ff41]/30 bg-[#0a0a0a]">JavaScript</span>
+          </div>
+          <div class="absolute top-2 right-2 font-pixel text-xs opacity-20 text-[#ffff00]">[02]</div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="border-2 border-[#00d4ff] bg-[#111111] p-6 group hover:scale-[1.02] transition-transform relative">
+          <div class="flex items-start justify-between mb-4">
+            <i data-lucide="folder" class="w-10 h-10 text-[#00d4ff]"></i>
+            <div class="flex gap-3">
+              <a href="#" class="text-[#00ff41] hover:text-[#ff00ff] transition-colors">
+                <i data-lucide="github" class="w-5 h-5"></i>
+              </a>
+              <a href="#" class="text-[#00ff41] hover:text-[#ff00ff] transition-colors">
+                <i data-lucide="external-link" class="w-5 h-5"></i>
+              </a>
+            </div>
+          </div>
+          <h3 class="font-pixel text-sm mb-3 text-[#00d4ff] group-hover:neon-green transition-all">To-Do List</h3>
+          <p class="font-retro text-lg text-[#00ff41]/70 mb-6 leading-relaxed">React bilan yaratilgan vazifalar ro'yxati</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-retro text-sm px-3 py-1 border text-[#00ff41] border-[#00ff41]/30 bg-[#0a0a0a]">React</span>
+            <span class="font-retro text-sm px-3 py-1 border text-[#00ff41] border-[#00ff41]/30 bg-[#0a0a0a]">Tailwind CSS</span>
+          </div>
+          <div class="absolute top-2 right-2 font-pixel text-xs opacity-20 text-[#00d4ff]">[03]</div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="border-2 border-[#ff00ff] bg-[#111111] p-6 group hover:scale-[1.02] transition-transform relative">
+          <div class="flex items-start justify-between mb-4">
+            <i data-lucide="folder" class="w-10 h-10 text-[#ff00ff]"></i>
+            <div class="flex gap-3">
+              <a href="#" class="text-[#00ff41] hover:text-[#ff00ff] transition-colors">
+                <i data-lucide="github" class="w-5 h-5"></i>
+              </a>
+              <a href="#" class="text-[#00ff41] hover:text-[#ff00ff] transition-colors">
+                <i data-lucide="external-link" class="w-5 h-5"></i>
+              </a>
+            </div>
+          </div>
+          <h3 class="font-pixel text-sm mb-3 text-[#ff00ff] group-hover:neon-green transition-all">Python Scripts</h3>
+          <p class="font-retro text-lg text-[#00ff41]/70 mb-6 leading-relaxed">Turli algoritmlar va dasturlar to'plami</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-retro text-sm px-3 py-1 border text-[#00ff41] border-[#00ff41]/30 bg-[#0a0a0a]">Python</span>
+            <span class="font-retro text-sm px-3 py-1 border text-[#00ff41] border-[#00ff41]/30 bg-[#0a0a0a]">SQL</span>
+          </div>
+          <div class="absolute top-2 right-2 font-pixel text-xs opacity-20 text-[#ff00ff]">[04]</div>
+        </div>
+      </div>
+
+      <!-- GitHub CTA -->
+      <div class="mt-12 text-center">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="retro-btn inline-flex items-center gap-3 font-pixel text-xs px-8 py-4 bg-transparent text-[#00ff41] border-2 border-[#00ff41] hover:bg-[#00ff41] hover:text-[#0a0a0a]">
+          <i data-lucide="github" class="w-5 h-5"></i>
+          GITHUB'DA KO'PROQ
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT SECTION ========== -->
+  <section id="contact" class="py-20 px-4 bg-[#111111]/50">
+    <div class="max-w-4xl mx-auto">
+      <!-- Section Title -->
+      <div class="text-center mb-16">
+        <h2 class="font-pixel text-xl md:text-2xl text-[#00ff41] neon-green inline-block">
+          // ALOQA
+        </h2>
+        <div class="w-32 h-1 bg-[#ff00ff] mx-auto mt-4"></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Contact Info -->
+        <div class="border-2 border-[#00ff41] bg-[#0a0a0a] p-6 md:p-8 neon-box">
+          <div class="font-retro text-sm text-[#00ff41]/70 mb-6">
+            &gt; contact_info.json
+          </div>
+
+          <div class="space-y-6">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 border-2 border-[#ff00ff] flex items-center justify-center">
+                <i data-lucide="mail" class="w-6 h-6 text-[#ff00ff]"></i>
+              </div>
+              <div>
+                <div class="font-pixel text-xs text-[#00ff41]/50 mb-1">EMAIL</div>
+                <div class="font-retro text-lg text-[#00ff41]">ulugbek@example.com</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 border-2 border-[#00d4ff] flex items-center justify-center">
+                <i data-lucide="github" class="w-6 h-6 text-[#00d4ff]"></i>
+              </div>
+              <div>
+                <div class="font-pixel text-xs text-[#00ff41]/50 mb-1">GITHUB</div>
+                <div class="font-retro text-lg text-[#00ff41]">github.com/ulugbek</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 border-2 border-[#ffff00] flex items-center justify-center">
+                <i data-lucide="send" class="w-6 h-6 text-[#ffff00]"></i>
+              </div>
+              <div>
+                <div class="font-pixel text-xs text-[#00ff41]/50 mb-1">TELEGRAM</div>
+                <div class="font-retro text-lg text-[#00ff41]">@ulugbek_dev</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 border-2 border-[#00ff41] flex items-center justify-center">
+                <i data-lucide="map-pin" class="w-6 h-6 text-[#00ff41]"></i>
+              </div>
+              <div>
+                <div class="font-pixel text-xs text-[#00ff41]/50 mb-1">MANZIL</div>
+                <div class="font-retro text-lg text-[#00ff41]">O'zbekiston</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="border-2 border-[#ff00ff] bg-[#0a0a0a] p-6 md:p-8 neon-box-pink">
+          <div class="font-retro text-sm text-[#ff00ff]/70 mb-6">
+            &gt; send_message()
+          </div>
+
+          <form class="space-y-4">
+            <div>
+              <label class="font-pixel text-xs text-[#00ff41] block mb-2">ISMINGIZ:</label>
+              <input type="text" class="w-full bg-[#111111] border-2 border-[#00ff41]/50 text-[#00ff41] font-retro text-lg px-4 py-3 focus:border-[#00ff41] focus:outline-none transition-colors" placeholder="Ismingizni kiriting...">
+            </div>
+
+            <div>
+              <label class="font-pixel text-xs text-[#00ff41] block mb-2">EMAIL:</label>
+              <input type="email" class="w-full bg-[#111111] border-2 border-[#00ff41]/50 text-[#00ff41] font-retro text-lg px-4 py-3 focus:border-[#00ff41] focus:outline-none transition-colors" placeholder="email@example.com">
+            </div>
+
+            <div>
+              <label class="font-pixel text-xs text-[#00ff41] block mb-2">XABAR:</label>
+              <textarea rows="4" class="w-full bg-[#111111] border-2 border-[#00ff41]/50 text-[#00ff41] font-retro text-lg px-4 py-3 focus:border-[#00ff41] focus:outline-none transition-colors resize-none" placeholder="Xabaringizni yozing..."></textarea>
+            </div>
+
+            <button type="submit" class="retro-btn w-full font-pixel text-xs px-6 py-4 bg-[#ff00ff] text-[#0a0a0a] border-2 border-[#ff00ff] hover:bg-transparent hover:text-[#ff00ff] transition-colors">
+              &gt; XABAR YUBORISH
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="py-8 px-4 border-t-2 border-[#00ff41] bg-[#0a0a0a]">
+    <div class="max-w-6xl mx-auto">
+      <!-- ASCII Art Divider -->
+      <div class="text-center font-retro text-[#00ff41]/30 text-xs mb-8 overflow-hidden">
+        ══════════════════════════════════════════════════
+      </div>
+
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <!-- Logo & Copyright -->
+        <div class="text-center md:text-left">
+          <div class="font-pixel text-xs text-[#00ff41] mb-2">
+            &lt;MADAMINOV ULUGBEK/&gt;
+          </div>
+          <p class="font-retro text-sm text-[#00ff41]/50">
+            <span id="current-year"></span> | Al-Xorazmiy loyihasi
+          </p>
+        </div>
+
+        <!-- Social Links -->
+        <div class="flex items-center gap-4">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 border-2 border-[#00ff41] flex items-center justify-center text-[#00ff41] hover:bg-[#00ff41] hover:text-[#0a0a0a] transition-colors">
+            <i data-lucide="github" class="w-5 h-5"></i>
+          </a>
+          <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="w-10 h-10 border-2 border-[#00d4ff] flex items-center justify-center text-[#00d4ff] hover:bg-[#00d4ff] hover:text-[#0a0a0a] transition-colors">
+            <i data-lucide="send" class="w-5 h-5"></i>
+          </a>
+        </div>
+
+        <!-- Made With -->
+        <div class="flex items-center gap-2 text-center md:text-right">
+          <span class="font-retro text-sm text-[#00ff41]/50">Made with</span>
+          <i data-lucide="heart" class="w-4 h-4 text-[#ff00ff] animate-pulse"></i>
+          <span class="font-retro text-sm text-[#00ff41]/50">&</span>
+          <i data-lucide="code-2" class="w-4 h-4 text-[#00d4ff]"></i>
+        </div>
+      </div>
+
+      <!-- Terminal Style Footer -->
+      <div class="mt-8 text-center">
+        <div class="inline-block border border-[#00ff41]/30 bg-[#111111] px-4 py-2">
+          <span class="font-retro text-sm text-[#00ff41]/50">
+            &gt; exit(0) | Sayt muvaffaqiyatli yuklandi <span class="text-[#00ff41]">&#10003;</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Decorative Binary -->
+      <div class="mt-6 text-center font-retro text-[#00ff41]/10 text-xs">
+        01010101 01001100 01010101 01000111 01000010 01000101 01001011
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Typing Effect
+    const text = "Madaminov Ulugbek";
+    let index = 0;
+    const typedElement = document.getElementById("typed-name");
+    
+    function typeText() {
+      if (index < text.length) {
+        typedElement.textContent += text.charAt(index);
+        index++;
+        setTimeout(typeText, 100);
+      }
+    }
+    typeText();
+
+    // Mobile Menu Toggle
+    function toggleMenu() {
+      const menu = document.getElementById("mobile-menu");
+      const icon = document.getElementById("menu-icon");
+      menu.classList.toggle("hidden");
+      
+      if (menu.classList.contains("hidden")) {
+        icon.setAttribute("data-lucide", "menu");
+      } else {
+        icon.setAttribute("data-lucide", "x");
+      }
+      lucide.createIcons();
+    }
+
+    // Current Year
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
